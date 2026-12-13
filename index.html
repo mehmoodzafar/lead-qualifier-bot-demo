@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp Lead Qualifier: 5 questions, Hot/Warm/Cold, Google Sheet, owner alert (working demo)</title>
+<meta name="description" content="Working demo: a WhatsApp bot asks 5 questions, scores the lead Hot, Warm or Cold, writes a Google Sheet row and alerts the owner on hot leads. Sample business, test data.">
+<link rel="stylesheet" href="style.css">
+<style>
+.alert{border:1px solid #f3c9c5;background:#fff7f6;border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+.alert .tpl{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.score{font-size:13.5px;margin-top:10px}
+.score table{border-collapse:collapse;width:100%}
+.score td{border-bottom:1px solid var(--line);padding:4px 6px}
+.score td.p{text-align:right;font-weight:600}
+.note{font-size:12.5px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div>
+    <h1>WhatsApp Lead Qualifier: 5 questions, Hot / Warm / Cold, Google Sheet, owner alert</h1>
+    <p>Working demo. Sample business (Summit Home Solar), test data. Built solo by Mehmood Zafar.</p>
+  </div>
+  <span class="badge">Sample business, test data</span>
+  <div class="links"><a class="btn" href="https://github.com/mehmoodzafar/lead-qualifier-bot-demo" target="_blank" rel="noopener">Code on GitHub</a></div>
+</div></header>
+
+<main>
+<ul class="steps">
+  <li><b>1</b> Lead messages from an ad</li>
+  <li><b>2</b> Bot asks 5 questions (text, buttons, list)</li>
+  <li><b>3</b> Score: Hot, Warm or Cold</li>
+  <li><b>4</b> One row in Google Sheets</li>
+  <li><b>5</b> Hot lead: owner gets a WhatsApp alert</li>
+</ul>
+
+<div class="grid three">
+  <section class="card">
+    <h2>Try it</h2>
+    <p class="note" style="margin-top:0">Type in the chat yourself, or play a ready lead. Each button starts a new lead.</p>
+    <div class="try" style="flex-direction:column">
+      <button class="btn primary" id="t-hot">&#9654; Hot lead (owns home, big bill, wants it soon)</button>
+      <button class="btn" id="t-warm">&#9654; Warm lead</button>
+      <button class="btn" id="t-cold">&#9654; Cold lead (renter, just looking)</button>
+      <button class="btn warn" id="t-zip">Wrong ZIP code (bot asks again)</button>
+      <button class="btn warn" id="t-forged">Send a forged webhook</button>
+      <button class="btn" id="t-new">New lead (type it yourself)</button>
+    </div>
+    <div class="score" id="score"></div>
+  </section>
+
+  <section>
+    <div class="phone">
+      <div class="bar"><div class="av">SS</div><div><b>Summit Home Solar</b><span>WhatsApp Business (Cloud API)</span></div></div>
+      <div id="chat"></div>
+      <form id="composer"><input id="msg" placeholder="Type a message" autocomplete="off"><button>Send</button></form>
+    </div>
+  </section>
+
+  <section class="card side">
+    <div class="tabs">
+      <button data-pane="p-sheet" class="on">Google Sheet (Leads)</button>
+      <button data-pane="p-alert">Owner alerts</button>
+      <button data-pane="p-log">Server log</button>
+    </div>
+    <div class="pane on" id="p-sheet"><div class="scroll"><table class="sheet" id="sheet"></table></div><p class="note">Numbers are sample (555) numbers.</p></div>
+    <div class="pane" id="p-alert"><div id="alerts"><div class="empty">No hot lead yet. Play the hot lead.</div></div></div>
+    <div class="pane" id="p-log"><div id="log"></div></div>
+  </section>
+</div>
+
+<div class="honest card">
+  <h3>What runs here, and what is swapped</h3>
+  This page runs the same <code>flow.js</code> and <code>config.json</code> as the Node.js server in the GitHub repo. Only the import lines differ. Questions, scoring and wording all live in <code>config.json</code>, so a new business is a config change, not new code.
+  <ul>
+    <li><b>Real code:</b> answer checks and retries, reply buttons and list messages in Meta's format, scoring, the closing message per tier, the Sheet row, the owner alert template, the X-Hub-Signature-256 check.</li>
+    <li><b>Swapped for the browser:</b> WhatsApp sends are shown as the exact JSON the server POSTs to the Graph API. The Sheet is an in-page table; the log shows the Sheets API request the server makes.</li>
+    <li><b>Tested on the real thing:</b> on 4 Nov 2026 the server version passed 10 of 10 checks and wrote rows to a real Google Sheet. WhatsApp sends in that run were dry-run payloads.</li>
+  </ul>
+</div>
+</main>
+<footer>Built with Node.js, WhatsApp Cloud API and Google Sheets API. No libraries. Also built as an n8n workflow.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

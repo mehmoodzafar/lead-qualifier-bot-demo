@@ -1,0 +1,119 @@
+{
+  "business": "Summit Home Solar",
+  "timeZone": "America/Chicago",
+  "ownerPhone": "15550100100",
+  "ownerName": "Mike",
+  "alertTemplate": {
+    "name": "hot_lead_alert",
+    "lang": "en_US",
+    "text": "Hot lead: {{1}} (score {{2}}). {{3}}. WhatsApp: {{4}}. Please call within 15 minutes."
+  },
+  "sheet": {
+    "id": "SHEET_ID",
+    "range": "Leads!A:I"
+  },
+  "questions": [
+    {
+      "key": "name",
+      "type": "text",
+      "ask": "Hi! Thanks for messaging Summit Home Solar ☀️ 5 quick questions and we can give you a real quote. What's your first name?"
+    },
+    {
+      "key": "zip",
+      "type": "text",
+      "pattern": "^\\d{5}$",
+      "ask": "Nice to meet you, {name}! What's your ZIP code?",
+      "retry": "Please send a 5-digit ZIP code, like 78731."
+    },
+    {
+      "key": "bill",
+      "type": "number",
+      "ask": "What's your average electric bill per month? A rough number is fine.",
+      "retry": "Just the number please, like 150."
+    },
+    {
+      "key": "owner",
+      "type": "buttons",
+      "ask": "Do you own the home?",
+      "options": [
+        {
+          "id": "yes",
+          "title": "Yes, I own it"
+        },
+        {
+          "id": "no",
+          "title": "No, I rent"
+        }
+      ],
+      "retry": "Please tap one of the buttons."
+    },
+    {
+      "key": "timeline",
+      "type": "list",
+      "button": "Choose",
+      "ask": "Last one: when would you like solar installed?",
+      "options": [
+        {
+          "id": "asap",
+          "title": "As soon as possible"
+        },
+        {
+          "id": "3m",
+          "title": "Within 3 months"
+        },
+        {
+          "id": "6m",
+          "title": "Within 6 months"
+        },
+        {
+          "id": "later",
+          "title": "Just looking"
+        }
+      ],
+      "retry": "Please pick one from the list."
+    }
+  ],
+  "scoring": [
+    {
+      "key": "owner",
+      "equals": "yes",
+      "points": 40
+    },
+    {
+      "key": "bill",
+      "gte": 150,
+      "points": 30
+    },
+    {
+      "key": "bill",
+      "gte": 80,
+      "lt": 150,
+      "points": 15
+    },
+    {
+      "key": "timeline",
+      "in": [
+        "asap",
+        "3m"
+      ],
+      "points": 30
+    },
+    {
+      "key": "timeline",
+      "in": [
+        "6m"
+      ],
+      "points": 15
+    }
+  ],
+  "tiers": {
+    "hot": 70,
+    "warm": 40
+  },
+  "closing": {
+    "Hot": "Thank you, {name}! You're a great fit. {owner} from our team will call you within 15 minutes 📞",
+    "Warm": "Thank you, {name}! We'll send you a quote by WhatsApp today.",
+    "Cold": "Thank you, {name}! Solar works best for homeowners, so we may not be the right fit yet. Message us any time."
+  },
+  "doneReply": "Thanks, {name}! Your details are with our team. Type RESTART to start again."
+}
